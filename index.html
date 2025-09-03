@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة الهوية - الإختراق الأخلاقي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #00ff00;
+            padding: 15px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #00ff00;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            text-shadow: 0 0 5px #00ff00;
+            animation: flicker 3s infinite alternate;
+        }
+        
+        .card {
+            background-color: #111;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #00ff00;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-left: 15px;
+        }
+        
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-info h2 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table tr {
+            border-bottom: 1px dotted #333;
+        }
+        
+        .data-table td {
+            padding: 10px 5px;
+        }
+        
+        .data-table td:first-child {
+            font-weight: bold;
+            color: #00cc66;
+        }
+        
+        .hack-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to bottom, #003300, #001100);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+        
+        .hack-button:hover {
+            background: linear-gradient(to bottom, #004400, #002200);
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .terminal {
+            background-color: #000;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+            height: 0;
+            overflow: hidden;
+            transition: height 0.5s;
+        }
+        
+        .terminal.active {
+            height: 200px;
+        }
+        
+        .terminal-line {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to bottom, rgba(0, 255, 0, 0.5), transparent);
+            animation: scan 3s linear infinite;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        
+        .glitch-effect {
+            position: relative;
+        }
+        
+        .glitch-effect::before,
+        .glitch-effect::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-effect::before {
+            animation: glitch-effect 3s infinite;
+            color: #ff00ff;
+            z-index: -1;
+        }
+        
+        .glitch-effect::after {
+            animation: glitch-effect 2s infinite;
+            color: #00ffff;
+            z-index: -2;
+        }
+        
+        @keyframes glitch-effect {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.2rem;
+            }
+            
+            .profile-img {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .profile-info h2 {
+                font-size: 1rem;
+            }
+            
+            .data-table {
+                font-size: 0.9rem;
+            }
+            
+            .hack-button {
+                font-size: 1rem;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scan-line"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="glitch-effect" data-text="نظام حماية الهوية - الإختراق الأخلاقي">نظام حماية الهوية - الإختراق الأخلاقي</h1>
+        </header>
+        
+        <div class="card">
+            <div class="profile-header">
+                <div class="profile-img">
+                    <img src="https://d.top4top.io/s_3533lyhs31.jpeg" alt="بصمة الوجه">
+                </div>
+                <div class="profile-info">
+                    <h2>أسـراء</h2>
+                    <p>مستخدمة نظام الحماية</p>
+                </div>
+            </div>
+            
+            <table class="data-table">
+                <tr>
+                    <td>الاسم:</td>
+                    <td>اسراء</td>
+                </tr>
+                <tr>
+                    <td>رقم الهاتف:</td>
+                    <td>+249962579579</td>
+                </tr>
+                <tr>
+                    <td>النوع:</td>
+                    <td>انثى</td>
+                </tr>
+                <tr>
+                    <td>العمر:</td>
+                    <td>18</td>
+                </tr>
+                <tr>
+                    <td>السكن:</td>
+                    <td>خشم القربة</td>
+                </tr>
+                <tr>
+                    <td>نوع الهاتف:</td>
+                    <td>غير معروف</td>
+                </tr>
+            </table>
+        </div>
+        
+        <a href="https://www.mediafire.com/file/2jqktwfxus733w5/Hayyat_univercity.apk/file" class="hack-button" id="hackButton">
+            خطوات فك الإختراق
+        </a>
+        
+        <div class="terminal" id="terminal">
+            <span class="terminal-line">> تهيئة نظام الحماية...</span>
+            <span class="terminal-line">> جاري فحص الثغرات الأمنية...</span>
+            <span class="terminal-line">> تحميل بروتوكولات الحماية...</span>
+            <span class="terminal-line">> النظام جاهز للتشغيل...</span>
+            <span class="terminal-line">> للوصول إلى أدوات فك الإختراق، اضغط على الزر أعلاه<span class="blink">_</span></span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hackButton = document.getElementById('hackButton');
+            const terminal = document.getElementById('terminal');
+            
+            // تأثير عند تحميل الصفحة
+            setTimeout(() => {
+                terminal.classList.add('active');
+            }, 1000);
+            
+            // تأثير عند المرور على الزر
+            hackButton.addEventListener('mouseover', function() {
+                this.style.boxShadow = '0 0 20px rgba(0, 255, 0, 0.8)';
+            });
+            
+            hackButton.addEventListener('mouseout', function() {
+                this.style.boxShadow = '0 0 10px rgba(0, 255, 0, 0.3)';
+            });
+            
+            // تأثير عند النقر على الزر
+            hackButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // تأثير مرئي قبل الانتقال
+                this.style.background = 'linear-gradient(to bottom, #00cc00, #008800)';
+                this.style.color = '#003300';
+                
+                // إضافة تأثير كتابة في التيرمينال
+                const newLine = document.createElement('span');
+                newLine.classList.add('terminal-line');
+                newLine.textContent = '> جاري التوجيه إلى أدوات فك الإختراق...';
+                terminal.appendChild(newLine);
+                
+                // الانتقال بعد ثانية
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 1000);
+            });
+            
+            // إضافة تأثير كتابة عشوائي في الخلفية
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const glitchText = document.createElement('div');
+                    glitchText.textContent = Math.random().toString(36).substring(2, 15);
+                    glitchText.style.position = 'fixed';
+                    glitchText.style.left = Math.random() * 80 + 'vw';
+                    glitchText.style.top = Math.random() * 80 + 'vh';
+                    glitchText.style.color = 'rgba(0, 255, 0, 0.3)';
+                    glitchText.style.fontSize = (Math.random() * 10 + 8) + 'px';
+                    glitchText.style.zIndex = '-1';
+                    glitchText.style.pointerEvents = 'none';
+                    document.body.appendChild(glitchText);
+                    
+                    setTimeout(() => {
+                        document.body.removeChild(glitchText);
+                    }, 2000);
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
